@@ -1,115 +1,102 @@
-cagarbudaya_pws (0142_CagarBudaya_PWS)
+# cagarbudaya_pws (`0142_CagarBudaya_PWS`)
 
-Backend REST API katalog situs sejarah dan cagar budaya untuk project akhir mata kuliah Pengembangan Web Service (TI503) 2026.
+Backend REST API katalog situs sejarah dan cagar budaya untuk project akhir mata kuliah **Pengembangan Web Service (TI503)** 2026.
 
-Nama: M. Ridho Akbar
+* **Nama:** M. Ridho Akbar
+* **NIM:** `20240140142`
+* **Program Studi / Kelas:** Teknologi Informasi — Semester 5, Kelas C
+* **Institusi:** Universitas Muhammadiyah Yogyakarta (UMY)
+* **Repository GitHub:** <https://github.com/Akbarbtg445/0142_CagarBudaya_PWS>
 
-NIM: 20240140142
+---
 
-Program Studi / Kelas: Teknologi Informasi — Semester 5, Kelas C
+## 🔗 Tautan Pengumpulan
 
-Institusi: Universitas Muhammadiyah Yogyakarta (UMY)
+* **Deployment (Vercel):** *Belum di-deploy (tahap pengembangan lokal)*
+* **Swagger UI (`/api-docs`):** *Belum diimplementasikan*
+* **Entity Relationship Diagram (ERD) — Google Docs:** *Akan ditambahkan*
+* **Use Case Diagram — Google Docs:** *Akan ditambahkan*
 
-Repository GitHub: https://github.com/Akbarbtg445/0142_CagarBudaya_PWS
+---
 
-🔗 Tautan Pengumpulan
+## 🛠️ Tech Stack
 
-Deployment (Vercel): Belum di-deploy (tahap pengembangan lokal)
+* **Runtime & Framework:** Node.js, Express.js (`^5.3.0`)
+* **Database & ORM:** PostgreSQL (Supabase), Sequelize (`^6.37.8`), `pg` (`^8.23.1`)
+* **Autentikasi & Keamanan:** `bcrypt` (`^6.0.0`), JSON Web Token (`^9.0.3`), API Key (`x-api-key`)
+* **Dokumentasi & AI (direncanakan):** Swagger/OpenAPI (`swagger-jsdoc`, `swagger-ui-express`), OpenRouter API
+* **Deployment (direncanakan):** Vercel
 
-Swagger UI (/api-docs): Belum diimplementasikan
+---
 
-Entity Relationship Diagram (ERD) — Google Docs: Akan ditambahkan
+## 📌 Status Pengembangan Saat Ini
 
-Use Case Diagram — Google Docs: Akan ditambahkan
+Proyek saat ini **sedang berjalan di Tahap 2 (sampai `authroutes.js`)**.
 
-🛠️ Tech Stack
+### ✅ Sudah Dikerjakan
 
-Runtime & Framework: Node.js, Express.js (^5.3.0)
+* \[x\] Inisialisasi proyek Express, `.gitignore`, `package.json`, `index.js`, dan `vercel.json`
+* \[x\] Pembuatan struktur folder `src/` dan koneksi database Sequelize (`src/config/db.js`)
+* \[x\] Pembuatan model Sequelize (`users`, `api_keys`, `wilayah`, `kategori`, `situs`, `ulasan`, `chat_logs`) dan relasi
+* \[x\] Penambahan middleware autentikasi (`authJwt.js`, `roleGuard.js`, `apiKeyAuth.js`) & controller
+* \[x\] Penambahan route autentikasi (`authroutes.js`)
 
-Database & ORM: PostgreSQL (Supabase), Sequelize (^6.37.8), pg (^8.23.1)
+### ⏳ Belum Dikerjakan / Tahap Berikutnya
 
-Autentikasi & Keamanan: bcrypt (^6.0.0), JSON Web Token (^9.0.3), API Key (x-api-key)
+* \[ \] Menambahkan `src/routes/apiKeyRoutes.js` dan menyambungkan seluruh route Tahap 2 ke `src/app.js`
+* \[ \] Pengujian endpoint `/api/auth/*` dan `/api/api-keys` di Postman (termasuk validasi `x-api-key`)
+* \[ \] CRUDS master data `wilayah`, `kategori`, `situs`, dan `ulasan`
+* \[ \] Endpoint publik `/api/v1/*` berbasis `x-api-key`
+* \[ \] Integrasi Chatbot pemandu sejarah via OpenRouter (`POST /api/chat` + CRUDS `chat_logs`)
+* \[ \] Dokumentasi interaktif Swagger UI (`/api-docs`)
+* \[ \] Deployment ke Vercel & pengujian URL live
+* \[ \] Melengkapi tautan ERD, Use Case Diagram, dan screenshot pengujian Postman
 
-Dokumentasi & AI (direncanakan): Swagger/OpenAPI (swagger-jsdoc, swagger-ui-express), OpenRouter API
+---
 
-Deployment (direncanakan): Vercel
+## 🚀 Cara Menjalankan di Lokal
 
-📌 Status Pengembangan Saat Ini
+1. **Clone repository & install dependensi:**
 
-Proyek saat ini sedang berjalan di Tahap 2 (sampai authroutes.js).
+   ```bash
+   git clone https://github.com/Akbarbtg445/0142_CagarBudaya_PWS.git
+   cd 0142_CagarBudaya_PWS
+   npm install
+   ```
 
-✅ Sudah Dikerjakan
+2. **Konfigurasi file `.env`** di root folder:
 
-[x] Inisialisasi proyek Express, .gitignore, package.json, index.js, dan vercel.json
+   ```env
+   PORT=3000
+   DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/postgres
+   DB_SSL=true
+   
+   JWT_SECRET=isi_dengan_secret_acak
+   JWT_REFRESH_SECRET=isi_dengan_refresh_secret_berbeda
+   JWT_EXPIRES_IN=15m
+   JWT_REFRESH_EXPIRES_IN=7d
+   
+   OPENROUTER_API_KEY=isi_saat_masuk_tahap_chatbot
+   OPENROUTER_MODEL=openai/gpt-4o-mini
+   ```
 
-[x] Pembuatan struktur folder src/ dan koneksi database Sequelize (src/config/db.js)
+3. **Jalankan server pengembangan:**
 
-[x] Pembuatan model Sequelize (users, api_keys, wilayah, kategori, situs, ulasan, chat_logs) dan relasi
+   ```bash
+   npm run dev
+   ```
 
-[x] Penambahan middleware autentikasi (authJwt.js, roleGuard.js, apiKeyAuth.js) & controller
+---
 
-[x] Penambahan route autentikasi (authroutes.js)
+## 📅 Log Progress Mingguan
 
-⏳ Belum Dikerjakan / Tahap Berikutnya
+| Periode | Commit / Progres | Keterangan |
+| :--- | :--- | :--- |
+| **28 Des 2026** | Setup awal s.d. `authroutes.js` (22 commit) | Struktur proyek, konfigurasi Express/Sequelize/Vercel, model database, dan `authroutes.js`. |
+| **Minggu berikutnya** | *Dalam progres* | Melanjutkan `apiKeyRoutes.js`, integrasi `app.js`, uji Postman, dan fitur CRUDS. |
 
-[ ] Menambahkan src/routes/apiKeyRoutes.js dan menyambungkan seluruh route Tahap 2 ke src/app.js
+---
 
-[ ] Pengujian endpoint /api/auth/* dan /api/api-keys di Postman (termasuk validasi x-api-key)
+## 📄 Lisensi
 
-[ ] CRUDS master data wilayah, kategori, situs, dan ulasan
-
-[ ] Endpoint publik /api/v1/* berbasis x-api-key
-
-[ ] Integrasi Chatbot pemandu sejarah via OpenRouter (POST /api/chat + CRUDS chat_logs)
-
-[ ] Dokumentasi interaktif Swagger UI (/api-docs)
-
-[ ] Deployment ke Vercel & pengujian URL live
-
-[ ] Melengkapi tautan ERD, Use Case Diagram, dan screenshot pengujian Postman
-
-🚀 Cara Menjalankan di Lokal
-
-Clone repository & install dependensi:
-
-git clone https://github.com/Akbarbtg445/0142_CagarBudaya_PWS.git
-cd 0142_CagarBudaya_PWS
-npm install
-
-Konfigurasi file .env di root folder:
-
-PORT=3000
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/postgres
-DB_SSL=true
-
-JWT_SECRET=isi_dengan_secret_acak
-JWT_REFRESH_SECRET=isi_dengan_refresh_secret_berbeda
-JWT_EXPIRES_IN=15m
-JWT_REFRESH_EXPIRES_IN=7d
-
-OPENROUTER_API_KEY=isi_saat_masuk_tahap_chatbot
-OPENROUTER_MODEL=openai/gpt-4o-mini
-
-Jalankan server pengembangan:
-
-npm run dev
-
-📅 Log Progress Mingguan
-
-Periode
-
-Commit / Progres
-
-Keterangan
-
-28 Des 2026
-
-Setup awal s.d. authroutes.js (22 commit)
-
-Struktur proyek, konfigurasi Express/Sequelize/Vercel, model database, dan authroutes.js.
-
-Minggu berikutnya
-
-Dalam progres
-
-Melanjutkan apiKeyRoutes.js, integrasi app.js, uji Postman, dan fitur CRUDS.
+Proyek ini dibuat untuk keperluan akademik mata kuliah **Pengembangan Web Service — Universitas Muhammadiyah Yogyakarta (2026)**.
